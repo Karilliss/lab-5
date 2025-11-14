@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Світ мистецтва</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Головний контейнер */
+    .container {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      border: 1px solid #ccc;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 10px;
+    }
+
+    /* Заголовок */
+    .header {
+      background-color: #cce0f5;
+      border-bottom: 1px solid #999;
+      text-align: center;
+      font-weight: bold;
+      font-size: clamp(18px, 4vw, 26px);
+      padding: 15px;
+    }
+
+    .x {
+      background: white;
+      padding: 10px 20px;
+      border: 1px solid black;
+      font-size: clamp(14px, 3vw, 18px);
+      margin-top: 10px;
+      display: inline-block;
+    }
+
+    /* Основна частина */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin: 15px 0;
+      flex: 1;
+    }
+
+    /* Планшет і більше */
+    @media (min-width: 768px) {
+      .main {
+        flex-direction: row;
+      }
+    }
+
+    /* Сайдбар */
+    .sidebar {
+      background-color: #f9dbc6;
+      border: 1px solid #999;
+      padding: 20px;
+      width: 100%;
+    }
+
+    /* Планшет */
+    @media (min-width: 768px) {
+      .sidebar {
+        width: 240px;
+        flex-shrink: 0;
+      }
+    }
+
+    /* Ноутбуки */
+    @media (min-width: 1024px) {
+      .sidebar {
+        width: 280px;
+      }
+    }
+
+    .sidebar h3 {
+      margin-bottom: 15px;
+      text-align: center;
+      font-size: clamp(16px, 3vw, 22px);
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: black;
+      padding: 14px;
+      border-radius: 4px;
+      font-size: clamp(14px, 3vw, 18px);
+      transition: background-color 0.3s;
+    }
+
+    .menu a:hover, .menu a:active {
+      background-color: #e9c9b0;
+      text-decoration: none;
+    }
+
+    /* Права частина - блок привітання та контент */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      flex: 1;
+    }
+
+    /* Блок привітання - тепер вертикально справа від меню */
+    .welcome-section {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    @media (min-width: 768px) {
+      .welcome-section {
+        flex-direction: row;
+      }
+    }
+
+    .welcome {
+      background-color: #e3f2da;
+      border: 1px solid #999;
+      padding: 20px;
+      text-align: center;
+      font-size: clamp(16px, 3vw, 20px);
+      flex: 1;
+    }
+
+    /* Права колонка з основним контентом */
+    .content-column {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      flex: 2;
+    }
+
+    /* Ренесанс */
+    .renaissance {
+      background-color: #f9dbc6;
+      border: 1px solid #999;
+      padding: 20px;
+      font-size: clamp(14px, 3vw, 18px);
+    }
+
+    /* Блок під Ренесансом */
+    .below-renaissance {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    @media (min-width: 768px) {
+      .below-renaissance {
+        flex-direction: row;
+      }
+    }
+
+    .note {
+      background-color: white;
+      border: 1px solid #999;
+      padding: 20px;
+      text-align: center;
+      font-size: clamp(16px, 3vw, 22px);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+    }
+
+    .image {
+      background-color: #e3f2da;
+      border: 1px solid #999;
+      padding: 15px;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .image img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    /* Футер */
+    .footer {
+      background-color: #cce0f5;
+      border-top: 1px solid #999;
+      padding: 20px;
+      gap: 15px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 768px) {
+      .footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .y {
+      background: white;
+      padding: 10px 20px;
+      border: 1px solid black;
+      font-size: clamp(14px, 3vw, 18px);
+      text-align: center;
+    }
+
+    /* Стилі для функціональних елементів */
+    .table-form {
+      margin: 15px 0;
+      padding: 15px;
+      border: 2px dashed #4CAF50;
+      border-radius: 8px;
+      background-color: #f8fff8;
+    }
+
+    .table-form input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #4CAF50;
+      border-radius: 4px;
+      font-size: clamp(14px, 3vw, 16px);
+    }
+
+    .table-form button {
+      width: 100%;
+      padding: 12px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: clamp(14px, 3vw, 16px);
+      cursor: pointer;
+      margin: 8px 0;
+      min-height: 44px;
+    }
+
+    .table-container {
+      margin: 20px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .generated-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: min(100%, 300px);
+    }
+
+    .generated-table td {
+      border: 2px solid #4CAF50;
+      padding: 12px;
+      text-align: center;
+      background-color: white;
+      min-width: min(120px, 20vw);
+      min-height: 50px;
+      font-size: clamp(14px, 3vw, 16px);
+    }
+
+    .generated-table td[contenteditable="true"] {
+      background-color: #f0f8ff;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    .generated-table td[contenteditable="true"]:focus {
+      outline: 2px solid #2196F3;
+      background-color: #e3f2fd;
+    }
+
+    .table-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    @media (min-width: 768px) {
+      .table-buttons {
+        flex-direction: row;
+      }
+    }
+
+    .save-table-btn, .clear-table-btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 4px;
+      font-size: clamp(14px, 3vw, 16px);
+      cursor: pointer;
+      flex: 1;
+      min-height: 44px;
+    }
+
+    .save-table-btn {
+      background-color: #2196F3;
+      color: white;
+    }
+
+    .clear-table-btn {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .circle-calculator {
+      margin: 15px 0;
+      padding: 15px;
+      border: 2px dashed #FF9800;
+      border-radius: 8px;
+      background-color: #FFF3E0;
+    }
+
+    .circle-calculator input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #FF9800;
+      border-radius: 4px;
+      font-size: clamp(14px, 3vw, 16px);
+    }
+
+    .circle-calculator button {
+      width: 100%;
+      padding: 12px;
+      background-color: #FF9800;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: clamp(14px, 3vw, 16px);
+      cursor: pointer;
+      margin: 8px 0;
+      min-height: 44px;
+    }
+
+    .color-selector {
+      margin: 15px 0;
+      padding: 15px;
+      background-color: #f0f0f0;
+      border-radius: 8px;
+    }
+
+    .color-selector select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: clamp(14px, 3vw, 16px);
+      min-height: 44px;
+    }
+
+    .saved-tables {
+      margin: 20px 0;
+    }
+
+    .saved-table-item {
+      margin: 10px 0;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+    }
+
+    /* Мобільна кнопка */
+    .mobile-table-trigger {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: #4CAF50;
+      color: white;
+      border-radius: 8px;
+      font-size: clamp(14px, 4vw, 18px);
+      border: none;
+      cursor: pointer;
+      margin: 10px 0;
+      text-align: center;
+      min-height: 44px;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-table-trigger {
+        display: none;
+      }
+    }
+
+    /* Адаптація для найменших екранів */
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 5px;
+      }
+
+      .sidebar {
+        padding: 15px;
+      }
+
+      .menu a {
+        padding: 12px;
+      }
+
+      .image img {
+        max-height: 250px;
+      }
+    }
+
+    /* Адаптація для великих моніторів */
+    @media (min-width: 1440px) {
+      body {
+        font-size: 20px;
+      }
+
+      .container {
+        max-width: 1600px;
+      }
+
+      .sidebar {
+        width: 320px;
+      }
+
+      .sidebar h3 {
+        font-size: 22px;
+      }
+
+      .menu a {
+        font-size: 18px;
+      }
+
+      .image img {
+        max-width: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <p>Світ мистецтва - Головна</p>
+      <div class="x">Мистецтво надихає</div>
+    </header>
+
+    <div class="main">
+      <aside class="sidebar">
+        <h3>Меню</h3>
+        <nav class="menu">
+          <a href="#">Головна</a>
+          <a href="#">Історія</a>
+          <a href="#">Стилі</a>
+          <a href="#">Творці</a>
+          <a href="#">Галерея</a>
+        </nav>
+      </aside>
+
+      <div class="main-content">
+        <!-- Блок привітання тепер вертикально справа від меню -->
+        <section class="welcome-section">
+          <div class="welcome">
+            <h3>Ласкаво просимо до світу мистецтва!</h3>
+            <p>Мистецтво — це універсальна мова, яка об'єднує людей усіх культур і епох.</p>
+            <button class="mobile-table-trigger" id="mobileTableTrigger">
+              Створити таблицю
+            </button>
+          </div>
+
+          <div class="content-column">
+            <section class="renaissance">
+              <h3>Відродження: Золота доба мистецтва</h3>
+              <p>Епоха Відродження стала періодом розквіту мистецтва. Головною ідеєю епохи був гуманізм, коли людина і її здібності стали центром уваги, а мистецтво й наука розвивалися разом.</p>
+              <p>Архітектура епохи відзначалася симетрією, колонами та куполами, зразком інженерного генія став купол собору Санта-Марія-дель-Фйоре у Флоренції, зведений Брунеллескі без центральної опори.</p>
+            </section>
+
+            <div class="below-renaissance">
+              <div class="note">Гарного дня :3</div>
+              <div class="image">
+                <img src="https://karilliss.github.io/picture/pictures/welcome.webp" alt="Мистецтво">
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>
+        <h3>Цікаві факти</h3>
+        <p>Ван Гог продав лише одну картину за своє життя.</p>
+      </div>
+      <div class="y">Тут може бути ваша реклама</div>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      let tableCounter = 0;
+      let isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+      function swapTexts() {
+        const block1 = document.querySelector('.header p');
+        const block6 = document.querySelector('.image');
+        
+        if (block1 && block6) {
+          const tempContent = block1.innerHTML;
+          block1.innerHTML = block6.innerHTML;
+          block6.innerHTML = `<h3>${tempContent}</h3>`;
+        }
+      }
+
+      function setupCircleCalculator() {
+        const block5 = document.querySelector('.note');
+        if (!block5) return;
+
+        const calculator = document.createElement('div');
+        calculator.className = 'circle-calculator';
+        calculator.innerHTML = `
+          <h4>Калькулятор площі кола</h4>
+          <input type="number" id="radiusInput" placeholder="Введіть радіус" min="0.1" step="0.1" value="5" inputmode="decimal">
+          <button id="calculateBtn">Обчислити площу</button>
+          <div id="circleResult" style="margin-top: 10px; font-weight: bold;"></div>
+        `;
+
+        block5.appendChild(calculator);
+
+        document.getElementById('calculateBtn').addEventListener('click', function() {
+          const radius = parseFloat(document.getElementById('radiusInput').value);
+          const resultDiv = document.getElementById('circleResult');
+          
+          if (radius && radius > 0) {
+            const area = (Math.PI * radius * radius).toFixed(2);
+            resultDiv.innerHTML = `Площа кола: ${area}`;
+            resultDiv.style.color = '#E65100';
+          } else {
+            resultDiv.innerHTML = 'Будь ласка, введіть коректний радіус';
+            resultDiv.style.color = 'red';
+          }
+        });
+
+        if (isMobile) {
+          document.addEventListener('touchstart', function(e) {
+            if (!calculator.contains(e.target)) {
+              document.getElementById('radiusInput').blur();
+            }
+          });
+        }
+      }
+
+      function setupMinDigitFinder() {
+        const block5 = document.querySelector('.note');
+        if (!block5) return;
+
+        const savedDigit = getCookie('minDigit');
+        const savedNumber = getCookie('originalNumber');
+        
+        if (savedDigit && savedNumber) {
+          const userResponse = confirm(
+            'Знайдено збережені дані в cookies:\n' +
+            'Число: ' + savedNumber + '\n' +
+            'Мінімальна цифра: ' + savedDigit + '\n\n' +
+            'Бажаєте зберегти ці дані?'
+          );
+          
+          if (userResponse) {
+            alert(
+              'Інформація про наявність cookies:\n\n' +
+              'Дані збережено в cookies вашого браузера.\n' +
+              'Для оновлення інформації та відображення форми введення ' +
+              'необхідно перезавантажити веб-сторінку.'
+            );
+            return;
+          } else {
+            deleteCookie('minDigit');
+            deleteCookie('originalNumber');
+            alert(
+              'Cookies видалено.\n' +
+              'Сторінка буде оновлена з початковим станом.'
+            );
+            location.reload();
+            return;
+          }
+        }
+        
+        showNumberInputForm(block5);
+      }
+
+      function showNumberInputForm(block5) {
+        if (block5.querySelector('#minDigitForm')) return;
+
+        const form = document.createElement('div');
+        form.id = 'minDigitForm';
+        form.className = 'table-form';
+        form.innerHTML = `
+          <h4>Пошук мінімальної цифри</h4>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <input type="number" id="numberInput" 
+                   placeholder="Введіть натуральне число" 
+                   min="1" 
+                   inputmode="numeric"
+                   style="padding: 12px; border: 1px solid #4CAF50; border-radius: 4px; font-size: 16px;">
+            <button id="findDigitBtn" 
+                    style="padding: 12px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; min-height: 44px;">
+              Знайти мінімальну цифру
+            </button>
+          </div>
+        `;
+
+        block5.appendChild(form);
+
+        document.getElementById('findDigitBtn').addEventListener('click', function() {
+          findMinDigit();
+        });
+        
+        document.getElementById('numberInput').addEventListener('keypress', function(e) {
+          if (e.key === 'Enter') {
+            findMinDigit();
+          }
+        });
+
+        function findMinDigit() {
+          const numberInput = document.getElementById('numberInput');
+          const number = parseInt(numberInput.value);
+          
+          if (number && number > 0) {
+            const digits = number.toString().split('').map(Number);
+            const minDigit = Math.min(...digits);
+            
+            alert('Мінімальна цифра у числі ' + number + ': ' + minDigit);
+            
+            setCookie('minDigit', minDigit, 7);
+            setCookie('originalNumber', number, 7);
+            
+            alert(
+              'Результат збережено в cookies.\n' +
+              'Сторінка буде оновлена для демонстрації роботи з cookies.'
+            );
+            
+            setTimeout(() => {
+              location.reload();
+            }, 500);
+            
+          } else {
+            alert('Будь ласка, введіть коректне натуральне число (більше 0).');
+            numberInput.focus();
+          }
+        }
+      }
+
+      function setupColorChanger() {
+        const block6 = document.querySelector('.image');
+        if (!block6) return;
+
+        const savedColor = localStorage.getItem('block6Color');
+        if (savedColor) {
+          block6.style.color = savedColor;
+        }
+
+        const selector = document.createElement('div');
+        selector.className = 'color-selector';
+        selector.innerHTML = `
+          <label>Оберіть колір тексту:</label>
+          <select id="colorSelect">
+            <option value="">Оберіть колір</option>
+            <option value="red">Червоний</option>
+            <option value="blue">Синій</option>
+            <option value="green">Зелений</option>
+            <option value="purple">Фіолетовий</option>
+            <option value="orange">Помаранчевий</option>
+          </select>
+        `;
+
+        block6.appendChild(selector);
+
+        const select = document.getElementById('colorSelect');
+        if (savedColor) {
+          select.value = savedColor;
+        }
+
+        select.addEventListener('change', function() {
+          block6.style.color = this.value;
+          localStorage.setItem('block6Color', this.value);
+        });
+      }
+
+      function setupTableCreation() {
+        const block3 = document.querySelector('.welcome');
+        if (!block3) return;
+
+        if (!isMobile) {
+          block3.addEventListener('mouseleave', function(e) {
+            if (!block3.contains(e.relatedTarget)) {
+              showTableForm(block3);
+            }
+          });
+        }
+
+        document.getElementById('mobileTableTrigger').addEventListener('click', function() {
+          showTableForm(block3);
+        });
+
+        loadSavedTables(block3);
+      }
+
+      function showTableForm(blockElement) {
+        if (blockElement.querySelector('.table-creation-form')) return;
+
+        const form = document.createElement('div');
+        form.className = 'table-creation-form table-form';
+        form.innerHTML = `
+          <h4>Створення нової таблиці</h4>
+          <input type="number" id="cellCount" placeholder="Кількість клітинок" min="1" max="12" value="4" inputmode="numeric">
+          <button id="createTableBtn">Створити таблицю</button>
+          <p style="font-size: 14px; margin-top: 8px; color: #666;">
+            ${isMobile ? 'Тапніть на клітинку для редагування тексту' : 'Клікніть на клітинку для редагування тексту'}
+          </p>
+        `;
+
+        blockElement.appendChild(form);
+
+        document.getElementById('createTableBtn').addEventListener('click', function() {
+          const cellCount = parseInt(document.getElementById('cellCount').value);
+          if (cellCount && cellCount > 0) {
+            createTable(cellCount, blockElement);
+            form.remove();
+            if (isMobile) {
+              document.getElementById('mobileTableTrigger').style.display = 'none';
+            }
+          } else {
+            alert('Будь ласка, введіть коректну кількість клітинок.');
+          }
+        });
+      }
+
+      function createTable(cellCount, blockElement) {
+        tableCounter++;
+        const tableId = 'table_' + Date.now() + '_' + tableCounter;
+
+        const container = document.createElement('div');
+        container.className = 'table-container';
+        container.id = tableId;
+
+        const table = document.createElement('table');
+        table.className = 'generated-table';
+
+        const rows = cellCount % 2 === 0 ? 2 : 1;
+        const cellsPerRow = Math.ceil(cellCount / rows);
+
+        let cellIndex = 0;
+        for (let i = 0; i < rows; i++) {
+          const row = document.createElement('tr');
+          for (let j = 0; j < cellsPerRow && cellIndex < cellCount; j++) {
+            const cell = document.createElement('td');
+            cell.contentEditable = true;
+            cell.textContent = 'Клітинка ' + (cellIndex + 1);
+            cell.style.fontSize = 'clamp(14px, 3vw, 16px)';
+            cell.style.minHeight = '50px';
+            
+            if (isMobile) {
+              cell.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                this.focus();
+              });
+            }
+            
+            cell.addEventListener('input', function() {
+              updateTableData(tableId);
+            });
+            
+            row.appendChild(cell);
+            cellIndex++;
+          }
+          table.appendChild(row);
+        }
+
+        const buttons = document.createElement('div');
+        buttons.className = 'table-buttons';
+        buttons.innerHTML = `
+          <button class="save-table-btn" onclick="saveTableData('${tableId}')">Зберегти таблицю</button>
+          <button class="clear-table-btn" onclick="deleteTable('${tableId}')">Видалити таблицю</button>
+        `;
+
+        container.appendChild(table);
+        container.appendChild(buttons);
+        
+        blockElement.insertBefore(container, blockElement.firstChild);
+
+        setTimeout(() => updateTableData(tableId), 100);
+      }
+
+      function updateTableData(tableId) {
+        const container = document.getElementById(tableId);
+        if (!container) return;
+
+        const table = container.querySelector('table');
+        const cells = Array.from(table.querySelectorAll('td'));
+        const cellContents = cells.map(cell => cell.textContent);
+
+        const tableData = {
+          id: tableId,
+          cellCount: cells.length,
+          cellContents: cellContents,
+          rows: table.rows.length,
+          timestamp: new Date().toISOString()
+        };
+
+        const allTables = getAllSavedTables();
+        const existingIndex = allTables.findIndex(t => t.id === tableId);
+        if (existingIndex !== -1) {
+          allTables[existingIndex] = tableData;
+        } else {
+          allTables.push(tableData);
+        }
+
+        localStorage.setItem('savedTables', JSON.stringify(allTables));
+      }
+
+      function getAllSavedTables() {
+        const saved = localStorage.getItem('savedTables');
+        return saved ? JSON.parse(saved) : [];
+      }
+
+      function loadSavedTables(blockElement) {
+        const savedTables = getAllSavedTables();
+        
+        if (savedTables.length > 0) {
+          const savedContainer = document.createElement('div');
+          savedContainer.className = 'saved-tables';
+          savedContainer.innerHTML = '<h4>Збережені таблиці:</h4>';
+          
+          savedTables.forEach(tableData => {
+            const tableItem = document.createElement('div');
+            tableItem.className = 'saved-table-item';
+            tableItem.innerHTML = `
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div>
+                  <strong>Таблиця з ${tableData.cellCount} клітинками</strong>
+                  <div style="font-size: 12px; color: #666;">
+                    Створено: ${new Date(tableData.timestamp).toLocaleString()}
+                  </div>
+                </div>
+                <button onclick="restoreTable('${tableData.id}')" 
+                        style="padding: 12px 16px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; min-height: 44px; font-size: 14px;">
+                  Відновити
+                </button>
+              </div>
+            `;
+            savedContainer.appendChild(tableItem);
+          });
+
+          blockElement.appendChild(savedContainer);
+        }
+      }
+
+      window.saveTableData = function(tableId) {
+        updateTableData(tableId);
+        alert('Таблицю збережено! Вона буде доступна після перезавантаження сторінки.');
+      };
+
+      window.deleteTable = function(tableId) {
+        if (confirm('Видалити цю таблицю?')) {
+          const container = document.getElementById(tableId);
+          if (container) {
+            container.remove();
+            const allTables = getAllSavedTables();
+            const updatedTables = allTables.filter(t => t.id !== tableId);
+            localStorage.setItem('savedTables', JSON.stringify(updatedTables));
+            if (isMobile) {
+              document.getElementById('mobileTableTrigger').style.display = 'block';
+            }
+          }
+        }
+      };
+
+      window.restoreTable = function(tableId) {
+        const allTables = getAllSavedTables();
+        const tableData = allTables.find(t => t.id === tableId);
+        
+        if (tableData) {
+          const block3 = document.querySelector('.welcome');
+          const container = document.createElement('div');
+          container.className = 'table-container';
+          container.id = tableId;
+
+          const table = document.createElement('table');
+          table.className = 'generated-table';
+
+          let cellIndex = 0;
+          for (let i = 0; i < tableData.rows; i++) {
+            const row = document.createElement('tr');
+            const cellsInRow = Math.ceil(tableData.cellCount / tableData.rows);
+            
+            for (let j = 0; j < cellsInRow && cellIndex < tableData.cellCount; j++) {
+              const cell = document.createElement('td');
+              cell.contentEditable = true;
+              cell.textContent = tableData.cellContents[cellIndex] || 'Клітинка ' + (cellIndex + 1);
+              cell.style.fontSize = 'clamp(14px, 3vw, 16px)';
+              cell.style.minHeight = '50px';
+              
+              if (isMobile) {
+                cell.addEventListener('touchstart', function(e) {
+                  e.preventDefault();
+                  this.focus();
+                });
+              }
+              
+              cell.addEventListener('input', function() {
+                updateTableData(tableId);
+              });
+              
+              row.appendChild(cell);
+              cellIndex++;
+            }
+            table.appendChild(row);
+          }
+
+          const buttons = document.createElement('div');
+          buttons.className = 'table-buttons';
+          buttons.innerHTML = `
+            <button class="save-table-btn" onclick="saveTableData('${tableId}')">Оновити</button>
+            <button class="clear-table-btn" onclick="deleteTable('${tableId}')">Видалити</button>
+          `;
+
+          container.appendChild(table);
+          container.appendChild(buttons);
+          block3.insertBefore(container, block3.firstChild);
+          
+          if (isMobile) {
+            document.getElementById('mobileTableTrigger').style.display = 'none';
+          }
+        }
+      };
+
+      function setCookie(name, value, days = 7) {
+        const date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        const expires = 'expires=' + date.toUTCString();
+        document.cookie = name + '=' + value + ';' + expires + ';path=/';
+      }
+
+      function getCookie(name) {
+        const nameEQ = name + '=';
+        const ca = document.cookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+          let c = ca[i];
+          while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+          if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+        }
+        return null;
+      }
+
+      function deleteCookie(name) {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+      }
+
+      swapTexts();
+      setupCircleCalculator();
+      setupMinDigitFinder();
+      setupColorChanger();
+      setupTableCreation();
+    });
+  </script>
+</body>
+</html>
